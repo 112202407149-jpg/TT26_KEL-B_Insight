@@ -76,6 +76,7 @@ Database demo harus di-reset ke isi `palet.csv` sebelum demo. Kalau tidak, angka
 | 7 | Kolom `waktu_pindai` kosong |
 | 8 | Format `waktu_pindai` salah (`14/12/2026 08:15:44`) |
 | 9 | Kolom `rssi` bukan angka |
+| 11 | Kolom `operator` kosong |
 
 Baris 2, 5, dan 10 valid.
 
@@ -89,5 +90,4 @@ Test memeriksa jumlah data, keunikan dan format EPC, kecocokan setiap file pinda
 
 ## Perlu dikonfirmasi tim
 
-- Kolom mana saja yang wajib di file pindaian. Saat ini file tidak valid hanya memuat kasus yang jelas salah; `operator` kosong belum dimasukkan.
 - Pembulatan akurasi ke 2 desimal.
