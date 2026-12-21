@@ -346,7 +346,7 @@ Kalau file tidak valid (A1), **seluruh file ditolak** dan semua baris bermasalah
 {
   "error": {
     "kode": "FILE_TIDAK_VALID",
-    "pesan": "File pindaian ditolak: 6 baris bermasalah",
+    "pesan": "File pindaian ditolak: 7 baris bermasalah",
     "detail": {
       "baris_bermasalah": [
         { "baris": 3, "masalah": "EPC harus 24 karakter, terisi 23" },
