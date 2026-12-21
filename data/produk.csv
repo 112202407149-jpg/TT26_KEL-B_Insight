@@ -1,0 +1,41 @@
+kode_produk,nama_produk,kategori,satuan,umur_simpan_hari,gudang
+BKU-01,Nugget Ayam 500 g,Beku,karton,365,A
+BKU-02,Sosis Sapi 1 kg,Beku,karton,365,A
+BKU-03,Bakso Sapi 1 kg,Beku,karton,270,A
+BKU-04,Udang Kupas Beku 1 kg,Beku,karton,540,A
+BKU-05,Ikan Dori Fillet 1 kg,Beku,karton,540,A
+BKU-06,Cumi Beku 1 kg,Beku,karton,540,A
+BKU-07,Daging Sapi Slice 500 g,Beku,karton,365,A
+BKU-08,Kentang Goreng Beku 2500 g,Beku,karton,540,A
+BKU-09,Dimsum Ayam 500 g,Beku,karton,270,A
+BKU-10,Siomay Ikan 500 g,Beku,karton,270,A
+BKU-11,Otak-otak Ikan 500 g,Beku,karton,270,A
+BKU-12,Chicken Karaage 500 g,Beku,karton,365,A
+BKU-13,Burger Patty Sapi 1 kg,Beku,karton,365,A
+BKU-14,Fish Ball 500 g,Beku,karton,365,A
+BKU-15,Pempek Kapal Selam Beku,Beku,karton,180,A
+BKU-16,Roti Maryam Beku,Beku,karton,270,A
+BKU-17,Sayuran Campur Beku 1 kg,Beku,karton,540,A
+BKU-18,Es Krim Vanila 1500 ml,Beku,karton,365,A
+BKU-19,Paha Ayam Beku 1 kg,Beku,karton,365,A
+BKU-20,Kebab Beku isi 10,Beku,karton,270,A
+SGR-01,Susu Segar Pasteurisasi 1 L,Segar,krat,14,B
+SGR-02,Yoghurt Plain 500 g,Segar,krat,30,B
+SGR-03,Keju Cheddar 2 kg,Segar,karton,90,B
+SGR-04,Mentega Tawar 5 kg,Segar,karton,120,B
+SGR-05,Daging Ayam Segar 1 kg,Segar,krat,7,B
+SGR-06,Fillet Ikan Kakap Segar 1 kg,Segar,krat,7,B
+SGR-07,Tahu Putih,Segar,krat,7,B
+SGR-08,Tempe,Segar,krat,5,B
+SGR-09,Telur Ayam Negeri,Segar,karton,21,B
+SGR-10,Bayam Hijau,Segar,krat,7,B
+SGR-11,Brokoli,Segar,krat,14,B
+SGR-12,Wortel,Segar,krat,21,B
+SGR-13,Tomat,Segar,krat,14,B
+SGR-14,Selada Keriting,Segar,krat,7,B
+SGR-15,Paprika Merah,Segar,krat,14,B
+SGR-16,Jamur Kancing,Segar,krat,7,B
+SGR-17,Apel Fuji,Segar,karton,30,B
+SGR-18,Jeruk Mandarin,Segar,karton,21,B
+SGR-19,Anggur Merah,Segar,karton,14,B
+SGR-20,Stroberi 250 g,Segar,karton,7,B

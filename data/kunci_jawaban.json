@@ -1,0 +1,169 @@
+{
+  "seed": 2026,
+  "tanggal_opname": "2026-12-14",
+  "rumus_akurasi": "ditemukan / palet_tercatat x 100, dibulatkan 2 desimal",
+  "file": {
+    "pindaian_gudang_A.csv": {
+      "gudang": "A",
+      "palet_tercatat": 150,
+      "baris_data": 188,
+      "epc_unik": 146,
+      "pembacaan_ganda_dibuang": 42,
+      "ditemukan": 137,
+      "hilang": 13,
+      "tidak_terduga": 5,
+      "salah_lokasi": 4,
+      "akurasi_persen": 91.33,
+      "rincian_hilang": {
+        "tidak_ada_di_gudang_mana_pun": 8,
+        "ada_di_gudang_B": 5
+      },
+      "epc_hilang": [
+        "E2801170058F7EB666426014",
+        "E28011701B7E243A7C0C7045",
+        "E28011702063E8433F87175D",
+        "E28011705B72FCC5491BB117",
+        "E28011706AF38F6C159D6A38",
+        "E28011706EBEA6FB53335524",
+        "E2801170850567C2975CEF7A",
+        "E28011708652AB69CBEE23B0",
+        "E28011708A023907508E5B36",
+        "E2801170ADBAFED0B600860C",
+        "E2801170CE1075039E5CF6E9",
+        "E2801170E31F0B4407466814",
+        "E2801170F4E2EA68E50588A5"
+      ],
+      "epc_tidak_terduga": [
+        "E280117002CEB8AD2B3C179B",
+        "E28011701BE5D38A6CB34E7E",
+        "E28011702442DF29DB473FAB",
+        "E28011709B3BE0919A3DF019",
+        "E2801170F381269B599E99CD"
+      ],
+      "epc_salah_lokasi": [
+        "E2801170091B59FEAAC179FB",
+        "E280117037A413371DEEB9F3",
+        "E2801170BE3B4BBFDD146260",
+        "E2801170EE797106F4FC082E"
+      ]
+    },
+    "pindaian_gudang_B.csv": {
+      "gudang": "B",
+      "palet_tercatat": 150,
+      "baris_data": 191,
+      "epc_unik": 148,
+      "pembacaan_ganda_dibuang": 43,
+      "ditemukan": 138,
+      "hilang": 12,
+      "tidak_terduga": 5,
+      "salah_lokasi": 5,
+      "akurasi_persen": 92.0,
+      "rincian_hilang": {
+        "tidak_ada_di_gudang_mana_pun": 8,
+        "ada_di_gudang_A": 4
+      },
+      "epc_hilang": [
+        "E2801170091B59FEAAC179FB",
+        "E2801170177DD1C57B57AF64",
+        "E280117037A413371DEEB9F3",
+        "E28011704BE3BCF278312688",
+        "E280117087A872007B9B3410",
+        "E28011709656C69771AF2650",
+        "E2801170BE3B4BBFDD146260",
+        "E2801170D9048FCE2B7A3CF0",
+        "E2801170EE4443770C59237F",
+        "E2801170EE797106F4FC082E",
+        "E2801170F14E19E58326D343",
+        "E2801170F8930BAF8C01DD1C"
+      ],
+      "epc_tidak_terduga": [
+        "E28011701A3296D7C9304F85",
+        "E280117039F757BDB1E27DF5",
+        "E28011704EBA6849CA8C799F",
+        "E28011706F456BECCD31370E",
+        "E2801170C6A95FFA42149A69"
+      ],
+      "epc_salah_lokasi": [
+        "E28011706EBEA6FB53335524",
+        "E2801170850567C2975CEF7A",
+        "E28011708A023907508E5B36",
+        "E2801170CE1075039E5CF6E9",
+        "E2801170E31F0B4407466814"
+      ]
+    },
+    "pindaian_gudang_A_demo.csv": {
+      "prasyarat": "5 palet di demo_palet_baru.csv sudah didaftarkan ke Gudang A",
+      "gudang": "A",
+      "palet_tercatat": 155,
+      "baris_data": 196,
+      "epc_unik": 151,
+      "pembacaan_ganda_dibuang": 45,
+      "ditemukan": 142,
+      "hilang": 13,
+      "tidak_terduga": 5,
+      "salah_lokasi": 4,
+      "akurasi_persen": 91.61,
+      "rincian_hilang": {
+        "tidak_ada_di_gudang_mana_pun": 8,
+        "ada_di_gudang_B": 5
+      },
+      "epc_hilang": [
+        "E2801170058F7EB666426014",
+        "E28011701B7E243A7C0C7045",
+        "E28011702063E8433F87175D",
+        "E28011705B72FCC5491BB117",
+        "E28011706AF38F6C159D6A38",
+        "E28011706EBEA6FB53335524",
+        "E2801170850567C2975CEF7A",
+        "E28011708652AB69CBEE23B0",
+        "E28011708A023907508E5B36",
+        "E2801170ADBAFED0B600860C",
+        "E2801170CE1075039E5CF6E9",
+        "E2801170E31F0B4407466814",
+        "E2801170F4E2EA68E50588A5"
+      ],
+      "epc_tidak_terduga": [
+        "E280117002CEB8AD2B3C179B",
+        "E28011701BE5D38A6CB34E7E",
+        "E28011702442DF29DB473FAB",
+        "E28011709B3BE0919A3DF019",
+        "E2801170F381269B599E99CD"
+      ],
+      "epc_salah_lokasi": [
+        "E2801170091B59FEAAC179FB",
+        "E280117037A413371DEEB9F3",
+        "E2801170BE3B4BBFDD146260",
+        "E2801170EE797106F4FC082E"
+      ]
+    },
+    "pindaian_contoh_tidak_valid.csv": {
+      "harus_ditolak": true,
+      "baris_bermasalah": [
+        {
+          "baris": 3,
+          "masalah": "EPC hanya 23 karakter (harus 24)"
+        },
+        {
+          "baris": 4,
+          "masalah": "EPC mengandung karakter non-heksadesimal 'Z'"
+        },
+        {
+          "baris": 6,
+          "masalah": "Kolom epc kosong"
+        },
+        {
+          "baris": 7,
+          "masalah": "Kolom waktu_pindai kosong"
+        },
+        {
+          "baris": 8,
+          "masalah": "Format waktu_pindai salah (harus YYYY-MM-DD HH:MM:SS)"
+        },
+        {
+          "baris": 9,
+          "masalah": "Kolom rssi bukan angka"
+        }
+      ]
+    }
+  }
+}
