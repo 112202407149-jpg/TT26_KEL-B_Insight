@@ -143,6 +143,13 @@ class GeneratorTest(unittest.TestCase):
         for line, row in enumerate(rows, start=2):
             self.assertEqual(not is_valid_scan_row(row), line in bad_lines, f"baris {line}")
 
+    def test_file_tidak_valid_memuat_operator_kosong(self):
+        rows = read_csv(self.out / "pindaian_contoh_tidak_valid.csv")
+        problems = {p["baris"]: p["masalah"] for p in self.key["pindaian_contoh_tidak_valid.csv"]["baris_bermasalah"]}
+        lines = [line for line, row in enumerate(rows, start=2) if not row["operator"]]
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(problems[lines[0]], "Kolom operator kosong")
+
     def test_seed_sama_menghasilkan_file_identik(self):
         # Dijalankan sebagai proses terpisah dengan PYTHONHASHSEED berbeda,
         # supaya urutan set/dict tidak diam-diam memengaruhi hasil.

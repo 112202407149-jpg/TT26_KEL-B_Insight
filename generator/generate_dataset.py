@@ -173,7 +173,7 @@ def build_scan_rows(rng: random.Random, epcs: list[str], warehouse: str, start: 
 
 def build_invalid_rows(rng: random.Random, valid_epcs: list[str]) -> tuple[list[list], list[dict]]:
     """File pindaian rusak untuk alur alternatif A1. Nomor baris dihitung dengan header = baris 1."""
-    e = rng.sample(sorted(valid_epcs), 8)
+    e = rng.sample(sorted(valid_epcs), 9)
     op = OPERATOR["A"]
     entries = [
         ([e[0], "2026-12-14 08:15:02", -48, op], None),
@@ -185,6 +185,7 @@ def build_invalid_rows(rng: random.Random, valid_epcs: list[str]) -> tuple[list[
         ([e[5], "14/12/2026 08:15:44", -58, op], "Format waktu_pindai salah (harus YYYY-MM-DD HH:MM:SS)"),
         ([e[6], "2026-12-14 08:15:50", "abc", op], "Kolom rssi bukan angka"),
         ([e[7], "2026-12-14 08:15:58", -51, op], None),
+        ([e[8], "2026-12-14 08:16:05", -53, ""], "Kolom operator kosong"),
     ]
     rows = [row for row, _ in entries]
     problems = [

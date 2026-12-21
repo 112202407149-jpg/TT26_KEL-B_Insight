@@ -162,6 +162,10 @@
         {
           "baris": 9,
           "masalah": "Kolom rssi bukan angka"
+        },
+        {
+          "baris": 11,
+          "masalah": "Kolom operator kosong"
         }
       ]
     }
