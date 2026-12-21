@@ -4,7 +4,7 @@
 |---|---|
 | Status | **Draf v0.1, menunggu review** |
 | Pemilik | Arya Winata (backend) |
-| Reviewer | Alief (frontend), Syifa (aturan bisnis), Andika (hak akses & audit trail) |
+| Reviewer | Alief (frontend), Syifa (aturan bisnis), Andika (hak akses, audit trail & batas persetujuan) |
 | Stack | Backend FastAPI + PostgreSQL, frontend React + Tailwind |
 
 Dokumen ini adalah kesepakatan bentuk data antara frontend dan backend. Setelah disepakati, backend dibangun mengikuti dokumen ini, dan halaman Swagger di `/docs` menjadi versi hidupnya. Perubahan setelah disepakati dicatat di bagian **Riwayat versi**.
@@ -438,6 +438,8 @@ Backend menyusun `usulan_perubahan` dari hasil rekonsiliasi. **Usulan aturannya 
 
 Balasan `200`: SesiOpname berstatus `menunggu_persetujuan`.
 
+Di draf ini **semua penyesuaian wajib disetujui supervisor**, berapa pun selisihnya. Kalau kebijakan Andika menetapkan batas (issue #34), alurnya berubah: penyesuaian di bawah batas bisa langsung `selesai`, atau penyesuaian di atas batas butuh persetujuan tambahan. Lihat pertanyaan 10 di bagian 8.
+
 #### `POST /api/opname/{id}/penyesuaian/setujui`
 
 ```json
@@ -658,6 +660,7 @@ Draf ini akan disesuaikan dengan daftar event wajib dari Andika.
 | 7 | Berapa lama token login berlaku? | 8 jam (satu shift) | Andika |
 | 8 | Perlukah fitur ganti tag rusak (pasang EPC baru ke palet lama)? | Belum termasuk. Bisa ditambah `PUT /api/palet/{id_palet}/tag` | Syifa |
 | 9 | Apa kode paket untuk form demo? | `dasar`, `standar`, `lengkap` | Pramitha |
+| 10 | Adakah batas penyesuaian yang memerlukan persetujuan (issue #34)? Misalnya selisih kecil boleh langsung diterapkan tanpa persetujuan, atau selisih besar perlu disetujui manajer juga. Kalau ada, batasnya dihitung dari apa (jumlah palet, jumlah unit, atau persentase akurasi)? | Tanpa batas: semua penyesuaian wajib disetujui supervisor, sesuai UC-B03 dan demo langkah 4 | Andika |
 
 ---
 
