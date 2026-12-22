@@ -1,0 +1,4 @@
+# Data dataset selalu memakai akhir baris LF, supaya file hasil generator
+# identik di Windows, macOS, dan Linux.
+*.csv text eol=lf
+*.json text eol=lf
