@@ -1,6 +1,5 @@
 # TaggIoT RFID Inventory Portal — Sistem Manajemen Inventaris & Stock Opname Berbasis Web
 
-![Proyek](https://img.shields.io/badge/Proyek-TT26--KEL--B-0f5132)
 ![React](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)
