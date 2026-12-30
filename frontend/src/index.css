@@ -1,0 +1,550 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Token Tema (Light & Dark Mode)
+   ========================================================================== */
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-brand: #0f5132;
+  --color-brand-hover: #0b3e26;
+  --color-brand-emerald: #10b981;
+  --color-brand-soft: #ecfdf5;
+  --color-brand-text: #047857;
+
+  --color-canvas: #f1f5f3;
+  --color-surface: #ffffff;
+  --color-border-subtle: #e2e8e5;
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+
+  /* Token semantik status */
+  --color-danger-bg: #fff1f2;
+  --color-danger-text: #be123c;
+  --color-warning-bg: #fffbeb;
+  --color-warning-text: #b45309;
+  --color-info-bg: #f0f9ff;
+  --color-info-text: #0369a1;
+  --color-recovered-bg: #f5f3ff;
+  --color-recovered-text: #6d28d9;
+
+  --shadow-bento: 0 10px 28px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-bento-hover: 0 18px 36px -14px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0b1220;
+  --color-surface: #111a2b;
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-border-subtle: #1e293b;
+  --shadow-bento: 0 10px 30px -15px rgba(0, 0, 0, 0.55);
+  --shadow-bento-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   Penyesuaian Komponen di Mode Malam (.dark)
+   ========================================================================== */
+
+/* Ikon kalender pada input tanggal */
+.dark input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
+  cursor: pointer;
+}
+.dark input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Surface netral (kecualikan hover agar baris tabel tidak selalu tersorot) */
+.dark .bg-white,
+.dark [class*='bg-white/']:not([class*='hover:bg-white/']),
+.dark [class*='hover:bg-white/']:hover {
+  background-color: #111a2b !important;
+}
+.dark .bg-slate-50,
+.dark [class*='bg-slate-50/']:not([class*='hover:bg-slate-50/']),
+.dark [class*='hover:bg-slate-50/']:hover {
+  background-color: #172235 !important;
+}
+.dark .bg-slate-100,
+.dark [class*='bg-slate-100/']:not([class*='hover:bg-slate-100/']),
+.dark [class*='hover:bg-slate-100/']:hover {
+  background-color: #1e293b !important;
+}
+.dark .bg-gray-50,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-slate-50:hover {
+  background-color: #172235 !important;
+}
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-white:hover {
+  background-color: #1e293b !important;
+}
+
+/* Border dan divider netral */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark [class*='border-slate-100/'],
+.dark [class*='border-slate-200/'] {
+  border-color: #243247 !important;
+}
+.dark .divide-slate-100 > :not(:last-child),
+.dark .divide-slate-200 > :not(:last-child) {
+  border-color: #1e293b !important;
+}
+
+/* Border dan divider daftar error pada modal */
+.dark .divide-rose-100 > :not(:last-child),
+.dark .divide-rose-200 > :not(:last-child) {
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+.dark [class*='border-rose-100'],
+.dark [class*='border-rose-200'] {
+  border-color: rgba(244, 63, 94, 0.28) !important;
+}
+
+/* Teks abu-abu dan brand agar tetap terbaca */
+.dark .text-slate-500,
+.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+.dark .text-brand,
+.dark .hover\:text-brand:hover,
+.dark .group:hover .group-hover\:text-brand {
+  color: #6ee7b7 !important;
+}
+
+/* Latar kartu KPI, badge pastel, dan notifikasi belum dibaca */
+.dark .bg-emerald-50,
+.dark [class*='bg-emerald-50/']:not([class*='hover:bg-emerald-50/']),
+.dark [class*='hover:bg-emerald-50/']:hover,
+.dark [class*='bg-brand-soft'] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+.dark .bg-violet-50,
+.dark [class*='bg-violet-50/']:not([class*='hover:bg-violet-50/']),
+.dark [class*='hover:bg-violet-50/']:hover {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
+.dark .bg-rose-50,
+.dark [class*='bg-rose-50/']:not([class*='hover:bg-rose-50/']),
+.dark [class*='hover:bg-rose-50/']:hover {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+.dark .bg-sky-50,
+.dark [class*='bg-sky-50/']:not([class*='hover:bg-sky-50/']),
+.dark [class*='hover:bg-sky-50/']:hover {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+}
+.dark .bg-amber-50,
+.dark [class*='bg-amber-50/']:not([class*='hover:bg-amber-50/']),
+.dark [class*='hover:bg-amber-50/']:hover {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+/* Border tipis kartu KPI dan badge */
+.dark [class*='border-emerald-200'] {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.dark [class*='border-violet-200'] {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+.dark [class*='border-sky-200'] {
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+.dark [class*='border-amber-200'] {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Tombol aktif dengan latar bg-ink (contoh: Preview Bar) */
+.dark .bg-ink {
+  background-color: #10b981 !important;
+  color: #042f2e !important;
+}
+
+/* Warna teks kartu KPI dan badge */
+.dark .text-emerald-950,
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+.dark .text-violet-950,
+.dark .text-violet-900,
+.dark .text-violet-800,
+.dark .text-violet-700 {
+  color: #c4b5fd !important;
+}
+.dark .text-rose-950,
+.dark .text-rose-900,
+.dark .text-rose-800,
+.dark .text-rose-700 {
+  color: #fda4af !important;
+}
+.dark .text-sky-950,
+.dark .text-sky-900,
+.dark .text-sky-800,
+.dark .text-sky-700 {
+  color: #7dd3fc !important;
+}
+.dark .text-amber-950,
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700 {
+  color: #fcd34d !important;
+}
+
+/* Baris tabel yang disorot (Palet & Tag, Persetujuan, Laporan) */
+.dark tbody tr[class*='bg-amber-50'],
+.dark tbody tr[class*='bg-orange-50'] {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+.dark tbody tr[class*='bg-amber-50']:hover,
+.dark tbody tr[class*='bg-orange-50']:hover {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+.dark tbody tr[class*='bg-rose-50'] {
+  background-color: rgba(244, 63, 94, 0.08) !important;
+}
+.dark tbody tr[class*='bg-rose-50']:hover {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+.dark tbody tr[class*='bg-emerald-50'] {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Badge level -100 (contoh: pill "Segera" dan tanggal kedaluwarsa) */
+.dark .bg-amber-100,
+.dark [class*='bg-amber-100/'] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+.dark .bg-emerald-100,
+.dark [class*='bg-emerald-100/'] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+.dark .bg-rose-100,
+.dark [class*='bg-rose-100/'] {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+}
+.dark .bg-sky-100,
+.dark [class*='bg-sky-100/'] {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+}
+.dark .bg-violet-100,
+.dark [class*='bg-violet-100/'] {
+  background-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Warna aksen tambahan (contoh: badge "Pairing Tag" pada Audit Trail) */
+.dark .bg-blue-50,
+.dark [class*='bg-blue-50/']:not([class*='hover:bg-blue-50/']),
+.dark .bg-blue-100,
+.dark [class*='bg-blue-100/'] {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+}
+.dark .bg-indigo-50,
+.dark [class*='bg-indigo-50/']:not([class*='hover:bg-indigo-50/']),
+.dark .bg-indigo-100,
+.dark [class*='bg-indigo-100/'] {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+}
+.dark .bg-cyan-50,
+.dark [class*='bg-cyan-50/'],
+.dark .bg-cyan-100,
+.dark [class*='bg-cyan-100/'] {
+  background-color: rgba(6, 182, 212, 0.18) !important;
+}
+.dark .bg-teal-50,
+.dark [class*='bg-teal-50/'],
+.dark .bg-teal-100,
+.dark [class*='bg-teal-100/'] {
+  background-color: rgba(20, 184, 166, 0.18) !important;
+}
+.dark .bg-purple-50,
+.dark [class*='bg-purple-50/'],
+.dark .bg-purple-100,
+.dark [class*='bg-purple-100/'] {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+}
+.dark .bg-orange-50,
+.dark [class*='bg-orange-50/'],
+.dark .bg-orange-100,
+.dark [class*='bg-orange-100/'] {
+  background-color: rgba(249, 115, 22, 0.18) !important;
+}
+
+.dark [class*='border-blue-200'] {
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+.dark [class*='border-indigo-200'] {
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+.dark [class*='border-cyan-200'] {
+  border-color: rgba(6, 182, 212, 0.35) !important;
+}
+.dark [class*='border-teal-200'] {
+  border-color: rgba(20, 184, 166, 0.35) !important;
+}
+.dark [class*='border-purple-200'] {
+  border-color: rgba(168, 85, 247, 0.35) !important;
+}
+.dark [class*='border-orange-200'] {
+  border-color: rgba(249, 115, 22, 0.35) !important;
+}
+
+.dark .text-blue-950,
+.dark .text-blue-900,
+.dark .text-blue-800,
+.dark .text-blue-700 {
+  color: #93c5fd !important;
+}
+.dark .text-indigo-950,
+.dark .text-indigo-900,
+.dark .text-indigo-800,
+.dark .text-indigo-700 {
+  color: #a5b4fc !important;
+}
+.dark .text-cyan-950,
+.dark .text-cyan-900,
+.dark .text-cyan-800,
+.dark .text-cyan-700 {
+  color: #67e8f9 !important;
+}
+.dark .text-teal-950,
+.dark .text-teal-900,
+.dark .text-teal-800,
+.dark .text-teal-700 {
+  color: #5eead4 !important;
+}
+.dark .text-purple-950,
+.dark .text-purple-900,
+.dark .text-purple-800,
+.dark .text-purple-700 {
+  color: #d8b4fe !important;
+}
+.dark .text-orange-950,
+.dark .text-orange-900,
+.dark .text-orange-800,
+.dark .text-orange-700 {
+  color: #fdba74 !important;
+}
+
+/* Track progress bar dan teks gelap */
+.dark .bg-slate-200,
+.dark [class*='bg-slate-200/']:not([class*='hover:bg-slate-200/']) {
+  background-color: #1e293b !important;
+}
+.dark .bg-slate-300 {
+  background-color: #334155 !important;
+}
+.dark .text-slate-800,
+.dark .text-slate-900,
+.dark .text-slate-950,
+.dark .text-black {
+  color: #f1f5f9 !important;
+}
+.dark .bg-gray-100,
+.dark .bg-gray-200 {
+  background-color: #1e293b !important;
+}
+
+/* Sidebar: status aktif dan hover menu */
+.dark aside nav button.bg-brand,
+.dark aside nav button[class*='from-brand'] {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.14)) !important;
+  color: #6ee7b7 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 185, 129, 0.35),
+    0 8px 20px -10px rgba(16, 185, 129, 0.35) !important;
+}
+.dark aside nav button.bg-brand svg,
+.dark aside nav button[class*='from-brand'] svg {
+  color: #6ee7b7 !important;
+}
+.dark aside nav button:not(.bg-brand):not([class*='from-brand']):hover {
+  background-color: rgba(16, 185, 129, 0.09) !important;
+  color: #f8fafc !important;
+}
+.dark aside nav button:not(.bg-brand):not([class*='from-brand']):hover svg {
+  color: #f8fafc !important;
+}
+
+/* Tombol tutup modal */
+.dark button[aria-label^='Tutup modal'] {
+  color: #64748b !important;
+}
+.dark button[aria-label^='Tutup modal']:hover {
+  color: #fda4af !important;
+  background-color: rgba(244, 63, 94, 0.15) !important;
+}
+
+/* Area dropzone dashed */
+.dark .border-dashed {
+  background-color: rgba(15, 23, 42, 0.55) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* ==========================================================================
+   Gaya Dasar Global
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background: radial-gradient(circle at 0% 0%, #e7f3ec 0%, #f2f6f4 45%, #f8faf9 100%);
+  color: var(--color-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: radial-gradient(circle at 0% 0%, #0f2421 0%, #0b1220 48%, #080d17 100%);
+  color: var(--color-ink);
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7d4cd;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb5aa;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2c3e55;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3d5472;
+}
+
+/* ==========================================================================
+   Animasi & Utilitas Visual
+   ========================================================================== */
+
+/* Shimmer skeleton loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e7ece9 25%, #f4f7f5 50%, #e7ece9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #162235 25%, #1e2d45 50%, #162235 75%);
+  background-size: 200% 100%;
+}
+
+/* Muncul halus dari bawah */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal-up {
+  opacity: 0;
+  animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Transisi panel tab (dipakai di halaman Laporan) */
+@keyframes tabFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tab-panel-animate {
+  animation: tabFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Popup dropdown & modal */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.dropdown-pop {
+  animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cahaya mengalir pada garis track Alur Sesi */
+@keyframes track-flow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+.track-beam {
+  animation: track-flow 2s ease-in-out infinite;
+}
+
+/* Garis sparkline SVG */
+@keyframes drawSparkline {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.sparkline-draw {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: drawSparkline 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Muncul halus tiap garis gauge akurasi */
+@keyframes gaugeTickPop {
+  to {
+    opacity: 1;
+  }
+}
+.gauge-tick-in {
+  opacity: 0;
+  transform-origin: center;
+  animation: gaugeTickPop 0.35s ease-out forwards;
+}
