@@ -1,16 +1,25 @@
-# React + Vite
+# TaggIoT — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Antarmuka web untuk portal manajemen inventaris palet dan stock opname RFID **TaggIoT** (PT Dingin Segar Logistik · Gudang A & B).
 
-Currently, two official plugins are available:
+## Teknologi yang Digunakan
+- React + Vite
+- Tailwind CSS
+- Lucide React (ikon)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fitur Saat Ini
+- **Landing Page TaggIoT** (tema putih bersih & aksen deep emerald)
+- **Simulasi ROI** interaktif (estimasi penghematan waktu opname manual vs RFID)
+- **Paket Layanan** (Starter, Cold Storage Pro, Enterprise)
+- **FAQ** interaktif & **Form Pengajuan Demo** (tersimpan sementara di `localStorage`)
+- **Footer Tim Insight**
 
-## React Compiler
+> **Catatan:** Harga dan detail paket pada `PACKAGES` di `src/pages/LandingPage.jsx` masih berupa estimasi sementara dan mudah diperbarui saat draft final dari tim Business Development siap.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cara Menjalankan di Lokal
+Folder `node_modules` dan `dist` sengaja tidak disertakan di repositori agar tetap ringan. Jalankan perintah berikut dari folder root repositori:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd frontend
+npm install
+npm run dev
